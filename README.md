@@ -1,73 +1,39 @@
-# React + TypeScript + Vite
+# graphify-viewer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A web viewer for knowledge graphs produced by [graphify](https://github.com/safishamsi/graphify).
 
-Currently, two official plugins are available:
+Graphify turns any input (code, docs, papers) into a `graph.json` of nodes, edges, communities, and hyperedges. This viewer renders it interactively.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Features
 
-## React Compiler
+- **2D / 3D force-directed graph** — toggle between views, nodes colored by community.
+- **Search** — fuzzy match on label or id, ranked by degree.
+- **Filters** — min degree, hide minified-looking labels, show only god nodes, highlight `INFERRED` or surprising edges, toggle communities.
+- **Gods** — ranked list of most-connected nodes (likely core abstractions).
+- **Surprising** — cross-community inferred edges: the model's non-obvious connections.
+- **Groups** — hyperedges that bundle 3+ nodes sharing a concept.
+- **Node details** — markdown sidebar with source file + line, syntax-highlighted via tree-sitter (WASM).
+- **Stats** — nodes/edges/communities, file-type mix, edge-confidence breakdown.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Usage
 
-## Expanding the ESLint configuration
+1. Generate a graph with graphify:
+   ```
+   /graphify <path>
+   ```
+   Output lands at `graphify-out/graph.json` (plus optional `labels.json`).
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+2. Drop the files into `public/` as `graph.json` and `labels.json`, or use the file picker on the landing screen.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+3. Run the viewer:
+   ```
+   bun install
+   bun run dev
+   ```
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Build
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
 ```
-
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
-
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+bun run build
+bun run preview
 ```
