@@ -1,0 +1,6 @@
+[submodule "vendor/nvim-treesitter"]
+	path = vendor/nvim-treesitter
+	url = https://github.com/nvim-treesitter/nvim-treesitter
+[submodule "vendor/tokyonight.nvim"]
+	path = vendor/tokyonight.nvim
+	url = https://github.com/folke/tokyonight.nvim

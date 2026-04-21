@@ -1,0 +1,158 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --radius: 0.5rem;
+  /* dark theme palette — active surfaces are noticeably lighter than panels */
+  --background: oklch(0.17 0.012 260);
+  --foreground: oklch(0.96 0.008 250);
+  --card: oklch(0.22 0.014 260);
+  --card-foreground: oklch(0.96 0.008 250);
+  --popover: oklch(0.22 0.014 260);
+  --popover-foreground: oklch(0.96 0.008 250);
+  --primary: oklch(0.78 0.15 250);
+  --primary-foreground: oklch(0.14 0.015 260);
+  --secondary: oklch(0.28 0.015 260);
+  --secondary-foreground: oklch(0.96 0.008 250);
+  --muted: oklch(0.25 0.012 260);
+  --muted-foreground: oklch(0.68 0.02 250);
+  --accent: oklch(0.34 0.022 260);
+  --accent-foreground: oklch(0.97 0.008 250);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.97 0.008 250);
+  --border: oklch(0.32 0.015 260);
+  --input: oklch(0.3 0.018 260);
+  --ring: oklch(0.65 0.14 250);
+  --chart-1: oklch(0.7 0.15 200);
+  --chart-2: oklch(0.68 0.15 170);
+  --chart-3: oklch(0.6 0.18 290);
+  --chart-4: oklch(0.8 0.15 90);
+  --chart-5: oklch(0.65 0.2 30);
+  /* sidebar is slightly darker than the main canvas so panels feel recessed */
+  --sidebar: oklch(0.14 0.01 260);
+  --sidebar-foreground: oklch(0.96 0.008 250);
+  --sidebar-primary: oklch(0.78 0.15 250);
+  --sidebar-primary-foreground: oklch(0.14 0.015 260);
+  --sidebar-accent: oklch(0.34 0.022 260);
+  --sidebar-accent-foreground: oklch(0.97 0.008 250);
+  --sidebar-border: oklch(0.32 0.015 260);
+  --sidebar-ring: oklch(0.65 0.14 250);
+}
+
+.dark {
+  --background: oklch(0.17 0.012 260);
+  --foreground: oklch(0.96 0.008 250);
+  --card: oklch(0.22 0.014 260);
+  --card-foreground: oklch(0.96 0.008 250);
+  --popover: oklch(0.22 0.014 260);
+  --popover-foreground: oklch(0.96 0.008 250);
+  --primary: oklch(0.78 0.15 250);
+  --primary-foreground: oklch(0.14 0.015 260);
+  --secondary: oklch(0.28 0.015 260);
+  --secondary-foreground: oklch(0.96 0.008 250);
+  --muted: oklch(0.25 0.012 260);
+  --muted-foreground: oklch(0.68 0.02 250);
+  --accent: oklch(0.34 0.022 260);
+  --accent-foreground: oklch(0.97 0.008 250);
+  --destructive: oklch(0.62 0.2 25);
+  --destructive-foreground: oklch(0.97 0.008 250);
+  --border: oklch(0.32 0.015 260);
+  --input: oklch(0.3 0.018 260);
+  --ring: oklch(0.65 0.14 250);
+  --sidebar: oklch(0.14 0.01 260);
+  --sidebar-foreground: oklch(0.96 0.008 250);
+  --sidebar-primary: oklch(0.78 0.15 250);
+  --sidebar-primary-foreground: oklch(0.14 0.015 260);
+  --sidebar-accent: oklch(0.34 0.022 260);
+  --sidebar-accent-foreground: oklch(0.97 0.008 250);
+  --sidebar-border: oklch(0.32 0.015 260);
+  --sidebar-ring: oklch(0.65 0.14 250);
+}
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html, body, #root {
+    height: 100%;
+    margin: 0;
+    background: var(--background);
+    color: var(--foreground);
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+}
+
+/* Make scrollbars clearly visible against the dark theme */
+.scroll-panel {
+  scrollbar-width: thin;
+  scrollbar-color: oklch(0.55 0.02 260) transparent;
+}
+.scroll-panel::-webkit-scrollbar { width: 10px; height: 10px; }
+.scroll-panel::-webkit-scrollbar-track { background: oklch(0.2 0.01 260); }
+.scroll-panel::-webkit-scrollbar-thumb { background: oklch(0.55 0.02 260); border-radius: 5px; border: 2px solid oklch(0.2 0.01 260); }
+.scroll-panel::-webkit-scrollbar-thumb:hover { background: oklch(0.68 0.025 260); }
+
+/* Also brighten Radix ScrollArea thumbs */
+[data-slot="scroll-area-thumb"] {
+  background-color: oklch(0.55 0.02 260) !important;
+}
+[data-slot="scroll-area-thumb"]:hover {
+  background-color: oklch(0.68 0.025 260) !important;
+}
+[data-slot="scroll-area-scrollbar"] {
+  background-color: oklch(0.2 0.01 260 / 0.5);
+}
+
+.prose-markdown h1 { font-size: 1.25rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
+.prose-markdown h2 { font-size: 1.05rem; font-weight: 600; margin: 0.6rem 0 0.35rem; color: oklch(0.72 0.12 250); }
+.prose-markdown h3 { font-size: 0.95rem; font-weight: 600; margin: 0.5rem 0 0.3rem; }
+.prose-markdown p { margin: 0.3rem 0; line-height: 1.5; }
+.prose-markdown ul { list-style: disc; padding-left: 1.25rem; margin: 0.3rem 0; }
+.prose-markdown ol { list-style: decimal; padding-left: 1.25rem; margin: 0.3rem 0; }
+.prose-markdown code { background: var(--muted); padding: 0.1rem 0.3rem; border-radius: 3px; font-size: 0.85em; font-family: ui-monospace, monospace; }
+.prose-markdown pre { background: var(--card); padding: 0.6rem; border-radius: 4px; overflow-x: auto; }
+.prose-markdown pre code { background: transparent; padding: 0; }
+.prose-markdown a { color: oklch(0.78 0.12 250); text-decoration: underline; }
+.prose-markdown strong { color: oklch(0.82 0.15 80); }
+.prose-markdown blockquote { border-left: 3px solid var(--border); padding-left: 0.75rem; color: var(--muted-foreground); margin: 0.5rem 0; }
