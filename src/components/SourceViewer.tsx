@@ -20,7 +20,7 @@ const CACHE = new Map<string, string>()
 
 // Map tree-sitter capture names -> CSS class. Using explicit classes so
 // Tailwind JIT picks them up.
-// Tokyonight Moon palette (from vendor/tokyonight.nvim/lua/tokyonight/colors/moon.lua)
+// Tokyonight Moon palette (from submodules/tokyonight.nvim/lua/tokyonight/colors/moon.lua)
 const TN = {
   fg: '#c8d3f5',
   fgDark: '#828bb8',

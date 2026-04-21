@@ -11,7 +11,7 @@ const SOURCE_ROOT = resolve(
 )
 const WASM_GRAMMARS_DIR = resolve(__dirname, 'node_modules', 'tree-sitter-wasms', 'out')
 const WASM_CORE_PATH = resolve(__dirname, 'node_modules', 'web-tree-sitter', 'tree-sitter.wasm')
-const NVTS_QUERIES_DIR = resolve(__dirname, 'vendor', 'nvim-treesitter', 'runtime', 'queries')
+const NVTS_QUERIES_DIR = resolve(__dirname, 'submodules', 'nvim-treesitter', 'runtime', 'queries')
 
 function sourceFilesPlugin(): Plugin {
   const MAX_BYTES = 2 * 1024 * 1024
